@@ -18,25 +18,34 @@ install_file() {
   fi
 
   mkdir -p "$(dirname "$dest")"
-
-  if [[ -f "$dest" ]]; then
-    local backup
-    backup="${dest}.backup.$(date +%Y%m%d-%H%M%S)"
-    cp "$dest" "$backup"
-    echo "  backed up existing  $dest"
-    echo "                  ->  $backup"
-  fi
-
   cp "$src" "$dest"
   echo "  installed           $src"
   echo "                  ->  $dest"
 }
 
+replace_directory() {
+  local src="$1"
+  local dest="$2"
+
+  if [[ ! -d "$src" ]]; then
+    echo "  SKIP (source missing): $src"
+    return
+  fi
+
+  rm -rf "$dest"
+  mkdir -p "$dest"
+  cp -R "$src/." "$dest/"
+  echo "  replaced            $dest"
+  echo "                  <-  $src/"
+}
+
 install_claude() {
+  local claude_dir="$HOME/.claude"
+
   echo "==> Installing Claude config"
-  install_file "claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-  install_file "claude/settings.json" "$HOME/.claude/settings.json"
-  install_file "claude/skills/humanizer/SKILL.md" "$HOME/.claude/skills/humanizer/SKILL.md"
+  install_file "claude/CLAUDE.md" "$claude_dir/CLAUDE.md"
+  install_file "claude/settings.json" "$claude_dir/settings.json"
+  replace_directory "claude/skills" "$claude_dir/skills"
 }
 
 install_arch() {

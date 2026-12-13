@@ -3,5 +3,25 @@
     "commit": "",
     "pr": "",
     "sessionUrl": false
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      },
+      "autoUpdate": true
+    },
+    "hallmark": {
+      "source": {
+        "source": "github",
+        "repo": "nutlope/hallmark"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "hallmark@hallmark": true
   }
 }
