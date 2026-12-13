@@ -205,7 +205,7 @@ echo
 echo "  Steam:"
 echo "    Settings > Interface > Run at startup, launch args: -silent %U"
 echo "    Game launch args for Gamescope:"
-echo "      gamescope -W 2560 -H 1600 -r 75 --framerate-limit 75 --mangoapp --adaptive-sync --immediate-flips --hdr-enabled --hdr-debug-force-support --force-grab-cursor -- %command%"
+echo "      gamescope -W 2560 -H 1600 -r 75 --prefer-vk-device 1002:7550 --mangoapp --force-grab-cursor -- %command%"
 echo
 echo "  Dolphin file previews:"
 echo "    Menu > Configure Dolphin... > Interface > Previews"
