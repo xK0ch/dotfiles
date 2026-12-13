@@ -45,6 +45,7 @@ install_claude() {
   echo "==> Installing Claude config"
   install_file "claude/CLAUDE.md" "$claude_dir/CLAUDE.md"
   install_file "claude/settings.json" "$claude_dir/settings.json"
+  install_file "claude/.ponytail-band" "$claude_dir/.ponytail-band"
   replace_directory "claude/skills" "$claude_dir/skills"
 }
 
@@ -55,7 +56,7 @@ install_arch() {
 
 echo "Which components do you want to install?"
 echo
-echo "  1) claude  - Claude Code config (claude/CLAUDE.md, claude/settings.json, claude/skills/)"
+echo "  1) claude  - Claude Code config (claude/CLAUDE.md, claude/settings.json, claude/.ponytail-band, claude/skills/)"
 echo "  2) arch    - Arch Linux packages & services (arch/setup.sh)"
 echo
 read -r -p "Select (e.g. '1', '2', '1 2', or 'a' for all): " -a choices

@@ -8,6 +8,7 @@ My personal config files, version-controlled. Clone this repo and run `install.s
 |---|---|
 | `claude/CLAUDE.md` | Claude Code preferences, installed to `~/.claude/CLAUDE.md` |
 | `claude/settings.json` | Claude Code settings (no Claude attribution in commits and PRs, third-party plugins `ponytail`, `hallmark` and `humanizer`), installed to `~/.claude/settings.json` |
+| `claude/.ponytail-band` | Hides the ponytail band above the Claude Code prompt, installed to `~/.claude/.ponytail-band` |
 | `claude/skills/readme/SKILL.md` | Claude Code skill that gives every README the same fixed structure and language rules. Installed to `~/.claude/skills/readme/SKILL.md`, call it with `/readme` |
 | `arch/setup.sh` | Arch Linux package installation and system setup |
 | `arch/config/MangoHud/MangoHud.conf` | MangoHud overlay config, installed to `~/.config/MangoHud/` |
@@ -23,7 +24,7 @@ cd ~/dotfiles
 `install.sh` is always the entry point:
 
 - Prompts which components to install. Pick one or several:
-  - `claude` deploys the Claude Code config (`claude/CLAUDE.md`, `claude/settings.json`, `claude/skills/`).
+  - `claude` deploys the Claude Code config (`claude/CLAUDE.md`, `claude/settings.json`, `claude/.ponytail-band`, `claude/skills/`).
   - `arch` runs `arch/setup.sh`, which installs all packages and enables services (Arch Linux only).
 - Enter numbers or names (e.g. `1`, `2`, `1 2`, `claude arch`), or `a` for all.
 - Idempotent, safe to re-run anytime.
@@ -32,7 +33,7 @@ cd ~/dotfiles
 
 The `claude` component gives a clean start. The repo is the only source, so it makes no backups.
 
-- `~/.claude/CLAUDE.md` and `~/.claude/settings.json` are overwritten.
+- `~/.claude/CLAUDE.md`, `~/.claude/settings.json` and `~/.claude/.ponytail-band` are overwritten.
 - `~/.claude/skills/` is deleted and copied again from `claude/skills/`. A skill that is not in this repo is removed.
 - Everything else in `~/.claude/` stays: login, session history, memory, plugin cache, `settings.local.json`.
 
@@ -66,6 +67,8 @@ Skills by other authors are not copied into this repo. `claude/settings.json` de
 - `"autoUpdate": true` makes Claude Code check for new versions in the background after the first message of a session. Third-party marketplaces have auto-update off by default.
 - If an update arrives, run `/reload-plugins` or restart Claude Code.
 - `ponytail` runs JavaScript hooks after every turn. Auto-update installs new versions of that code without review. To pin a version, add `"ref": "<tag>"` to its `source`.
+- `claude/.ponytail-band` contains `off`. With it, `ponytail` hides its band above the prompt in every session. `/ponytail band on` shows the band again until the next `install.sh` run.
+- The file is an internal detail of `ponytail`, not a documented setting. If an update moves it, the band shows again.
 
 To add another plugin:
 
