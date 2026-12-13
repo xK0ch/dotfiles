@@ -7,8 +7,7 @@ My personal config files, version-controlled. Clone this repo and run `install.s
 | Path in repo | Purpose |
 |---|---|
 | `claude/CLAUDE.md` | Claude Code preferences, installed to `~/.claude/CLAUDE.md` |
-| `claude/settings.json` | Claude Code settings (no Claude attribution in commits and PRs, third-party plugins `ponytail` and `hallmark`), installed to `~/.claude/settings.json` |
-| `claude/skills/humanizer/SKILL.md` | Claude Code skill that keeps texts for human readers (emails, website copy, posts) free of typical AI patterns, in German and English. Installed to `~/.claude/skills/humanizer/SKILL.md`, call it with `/humanizer` |
+| `claude/settings.json` | Claude Code settings (no Claude attribution in commits and PRs, third-party plugins `ponytail`, `hallmark` and `humanizer`), installed to `~/.claude/settings.json` |
 | `claude/skills/readme/SKILL.md` | Claude Code skill that gives every README the same fixed structure and language rules. Installed to `~/.claude/skills/readme/SKILL.md`, call it with `/readme` |
 | `arch/setup.sh` | Arch Linux package installation and system setup |
 | `arch/config/MangoHud/MangoHud.conf` | MangoHud overlay config, installed to `~/.config/MangoHud/` |
@@ -61,6 +60,7 @@ Skills by other authors are not copied into this repo. `claude/settings.json` de
 |---|---|---|
 | `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `/ponytail-review`, `/ponytail-audit` and more, see its README |
 | `hallmark` | [nutlope/hallmark](https://github.com/nutlope/hallmark) | `/hallmark:hallmark` |
+| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | `/humanizer:humanizer`, English texts only |
 
 - Claude Code clones each marketplace and installs the plugin in the first session after `install.sh`.
 - `"autoUpdate": true` makes Claude Code check for new versions in the background after the first message of a session. Third-party marketplaces have auto-update off by default.

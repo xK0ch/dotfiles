@@ -18,10 +18,18 @@
         "repo": "nutlope/hallmark"
       },
       "autoUpdate": true
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
-    "hallmark@hallmark": true
+    "hallmark@hallmark": true,
+    "humanizer@humanizer": true
   }
 }
