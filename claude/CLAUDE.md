@@ -1,5 +1,10 @@
 # Personal preferences
 
+## Language
+
+- Answer in the language of the user's message.
+- Write code, commit messages, READMEs and other project files in English.
+
 ## Communication style
 
 Follow the principles of Simplified Technical English (ASD-STE100) in chat responses, status updates and documentation. These rules apply in every language.
@@ -16,11 +21,13 @@ Follow the principles of Simplified Technical English (ASD-STE100) in chat respo
 
 ## Code style
 
-- Never write comments in files that belong to a software project: source code, scripts, build, CI and deployment files (Dockerfiles, compose files, Jenkinsfiles and similar), project configuration (YAML, JSON, package or framework config), CSS and SCSS, HTML templates. This includes doc comments.
+- Never write comments in files that belong to a software project: source code, scripts, build, CI and deployment files (Dockerfiles, compose files, Jenkinsfiles and similar), project configuration (YAML, JSON, package or framework config), CSS and SCSS, HTML templates, LaTeX sources. This includes doc comments.
+- This rule wins over skills and plugins that ask for comments, such as ponytail's `shortcut:` notes. Name the limit in the chat instead.
 - Write code that explains itself instead: descriptive names for variables, functions, classes and files, and small well-named functions or constants wherever logic would otherwise need an explanation.
-- Exception: personal settings files for programs on the user's own machine, such as the config files in a dotfiles repo (for example `MangoHud.conf`, shell, editor or terminal settings). They are opened and tweaked by hand, so comments that label sections or explain options are welcome there. Never remove them.
+- Exception: personal settings files for programs on the user's own machine, such as the config files in a dotfiles repo (for example `MangoHud.conf`, shell, editor or terminal settings). They are opened and tweaked by hand, so comments that label sections or explain options are welcome there. Do not remove them unless the user asks.
 - Do not add comments when editing existing project files. Leave existing comments in place unless the user asks to remove them.
-- Lines that tools need to work, such as a shebang or a linter directive, are not comments in this sense.
+- If an existing comment is wrong or outdated, remove it and tell the user.
+- Lines that tools or licenses need, such as a shebang, a linter directive or a license notice that a license requires, are not comments in this sense.
 
 ## Shell commands
 
@@ -30,5 +37,8 @@ Follow the principles of Simplified Technical English (ASD-STE100) in chat respo
 
 ## Git workflow
 
-- Never run `git add`, `git commit`, or `git push` on your own. This rule applies to every project, including this one.
+- Stage your changes on your own with `git add`, `git rm` and `git mv`. Stage only files you created, changed or deleted in the current task. Never stage secrets such as `.env` files.
+- Never change the history or the remote on your own: no `git commit`, `push`, `tag`, `reset`, `rebase` or `stash`. This rule applies to every project.
 - The only exception is when the user explicitly asks for a commit or push in their current message. Permission given in a previous turn does not carry over: a fresh request is required each time.
+- Commit directly to `main` in the user's personal projects. Create branches or pull requests only when the user asks.
+- Write commit messages as one short sentence in the imperative, without a prefix such as `feat:`.
