@@ -195,9 +195,6 @@ cp "config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/MangoHud.conf"
 echo "Installed MangoHud config."
 echo "Toggle the overlay with Right Shift + F12."
 
-echo
-echo "Done."
-
 step "Manual steps remaining"
 echo
 echo "  Log out and back in for the docker group membership to take effect."

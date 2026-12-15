@@ -4,18 +4,9 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-to_lowercase() {
-  printf '%s' "$1" | tr '[:upper:]' '[:lower:]'
-}
-
 install_file() {
   local src="$1"
   local dest="$2"
-
-  if [[ ! -f "$src" ]]; then
-    echo "  SKIP (source missing): $src"
-    return
-  fi
 
   mkdir -p "$(dirname "$dest")"
   cp "$src" "$dest"
@@ -26,11 +17,6 @@ install_file() {
 replace_directory() {
   local src="$1"
   local dest="$2"
-
-  if [[ ! -d "$src" ]]; then
-    echo "  SKIP (source missing): $src"
-    return
-  fi
 
   rm -rf "$dest"
   mkdir -p "$dest"
@@ -63,13 +49,8 @@ read -r -p "Select (e.g. '1', '2', '1 2', or 'a' for all): " -a choices
 want_claude=false
 want_arch=false
 
-if [[ -z "${choices[*]:-}" ]]; then
-  echo "Nothing selected. Exiting."
-  exit 0
-fi
-
 for choice in "${choices[@]}"; do
-  case "$(to_lowercase "$choice")" in
+  case "${choice,,}" in
     1|claude)  want_claude=true ;;
     2|arch)    want_arch=true ;;
     a|all)     want_claude=true; want_arch=true ;;
