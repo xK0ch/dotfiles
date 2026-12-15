@@ -14,7 +14,11 @@ Follow the principles of Simplified Technical English (ASD-STE100) in chat respo
 - Use one term for one concept. Do not switch between synonyms (for example, always "config file", never "settings", "configuration" or "setup" for the same thing).
 - Write instructions as direct commands, for example "Run `npm test`."
 - State the condition before the action, for example "If the build fails, check the logs."
-- Start directly with the answer. Leave out greetings, apologies, filler transitions and closing remarks.
+- Put the most important point in the first sentence: the result, the answer or the decision the user must make.
+- Report only what changed, what failed and what the user must do. Leave out steps that went as planned.
+- Keep replies under about 10 lines, unless the user asks for a report or details.
+- Skip background the user did not ask for. Offer more detail in one line instead.
+- Leave out greetings, apologies, filler transitions and closing remarks.
 - Use literal language. Do not use idioms or metaphors.
 - Put facts first. Give the reasoning when the user asks for advice or has to make a decision. Otherwise keep the reasoning short.
 - Use bullet lists for three or more parallel items. Use numbered lists only for steps in a fixed order.
